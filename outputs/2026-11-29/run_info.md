@@ -1,6 +1,6 @@
 # Run info — spatiotemporal
 
-_Generated 2026-11-29T13:16:24+0000_
+_Generated 2026-12-01T13:38:49+0000_
 
 | Key | Value |
 |---|---|
@@ -13,7 +13,7 @@ _Generated 2026-11-29T13:16:24+0000_
 | Index-date range, all records (onset basis; first = outbreak-start floor) | 2026-04-30 to 2026-11-28 |
 | Health zones (spine) | 519 |
 | **Health zones invaded** | **69** |
-| Confirmed cases | 12761 |
+| Confirmed cases | 12849 |
 | Forecast horizons | 1, 2 week(s) ahead |
 | **CV folds** | **25** (in-memory (this run)) |
 | CV fold cutoffs | 2026-05-11, 2026-05-18, 2026-05-25, 2026-06-01, 2026-06-08, 2026-06-15, 2026-06-22, 2026-06-29, 2026-07-06, 2026-07-13, 2026-07-20, 2026-07-27, 2026-08-03, 2026-08-10, 2026-08-17, 2026-08-24, 2026-08-31, 2026-09-07, 2026-09-14, 2026-09-21, 2026-09-28, 2026-10-05, 2026-10-12, 2026-10-19, 2026-10-26 |
