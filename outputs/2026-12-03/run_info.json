@@ -1,7 +1,7 @@
 {
   "pipeline": "spatiotemporal",
   "conditional_variant": false,
-  "generated_at": "2026-12-04T21:13:17+0000",
+  "generated_at": "2026-12-06T13:56:09+0000",
   "linelist_snapshot": {
     "folder": "LINELIST_03122026",
     "processed_at": "2026-12-03T12:00:00",
@@ -18,12 +18,12 @@
   },
   "data_date_range": {
     "first": "2026-04-30",
-    "last": "2026-12-02",
+    "last": "2026-12-03",
     "basis": "date_index over every line-list record (confirmed or not, sitrep top-up rows included): the usable recorded onset, else the specimen date minus an imputed onset-to-sample delay; floored at OUTBREAK_START"
   },
   "n_health_zones_total": 519,
   "n_health_zones_invaded": 69,
-  "n_confirmed_cases": 13073,
+  "n_confirmed_cases": 13122,
   "health_zones_invaded": [
     "Adja",
     "Alimbongo",
@@ -240,9 +240,9 @@
   },
   "generation_time_primary": "medium",
   "onset_imputation": {
-    "confirmed_pct": 21.4,
+    "confirmed_pct": 21.7,
     "linelist_pct": 17.8,
-    "n_sitrep_rows": 575,
+    "n_sitrep_rows": 624,
     "mode": "impute",
     "mechanism": "the sample date minus a sample-to-onset interval drawn from records of the same class sampled in the same week whose onset is recorded",
     "onset_impute_seed": 20260704,
