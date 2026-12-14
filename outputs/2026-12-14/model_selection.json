@@ -1,0 +1,885 @@
+{
+  "pipeline": "spatiotemporal",
+  "conditional_variant": false,
+  "generated_at": "2026-12-14T15:05:37+0000",
+  "selection_rule": "All three axes are computed on the rounds AFTER the ascertainment burn-in (cutoff week index >= 7), and AUC-PR skill is scored WITHIN each forecast date (per-date AUC-PR) rather than on all rounds pooled. Excluding the burn-in is a deliberate choice: in the discovery phase where first cases were confirmed partly reflected where surveillance looked first, so those rounds are kept out of the choice of model. Performance is REPORTED over all rounds. Among methods covering the most horizons (partial-CV methods excluded), drop 'spiky' models whose worst-horizon mean rank-of-truth exceeds 1.5x the field median; among the survivors the winner is the lowest CV COMPOSITE — within each horizon models are ranked by AUC-PR skill (desc), mean rank-of-truth (asc) and log score (asc), the three ranks are summed within horizon and then summed across horizons — with ties broken by higher total AUC-PR skill, then lower total rank-of-truth, then lower log score. Gates fall back to the ungated set if they would leave nothing. Log-score axis: RECALIBRATED (16b prequential delta; INVASION_SELECT_ON_RECAL=TRUE), so the axis measures refinement rather than calibration-in-the-large.",
+  "horizons_pooled": [1, 2],
+  "evaluation_source": {
+    "type": "in-memory (this run's CV)",
+    "path": null,
+    "pinned_from_baseline": false
+  },
+  "selection_basis": "per_date_post_burnin",
+  "performance_reported_on": "all rounds",
+  "pick_previous_rule": {
+    "method": "Bayes-M14-fill-geo-tvrw1",
+    "stage1_method": "Bayes-M14-fill-geo",
+    "log_score_axis": "log_score_recal",
+    "composite": 9,
+    "margin_over_runner_up": 9,
+    "cascade_kernel": "M14-fill",
+    "form": "rw1"
+  },
+  "selection_bootstrap": [
+    {
+      "method": "Bayes-M14-fill-geo-tvrw1",
+      "kernel": "M14-fill",
+      "share": 0.7225,
+      "stage1_share": 0
+    },
+    {
+      "method": "Bayes-M16-fill-geo",
+      "kernel": "M16-fill",
+      "share": 0.13,
+      "stage1_share": 0.13
+    },
+    {
+      "method": "Bayes-M10-fill-geo",
+      "kernel": "M10-fill",
+      "share": 0.0525,
+      "stage1_share": 0.0525
+    },
+    {
+      "method": "Bayes-M14-fill-geo",
+      "kernel": "M14-fill",
+      "share": 0.04,
+      "stage1_share": 0.7625
+    },
+    {
+      "method": "Bayes-M16-fill-med",
+      "kernel": "M16-fill",
+      "share": 0.0275,
+      "stage1_share": 0.0275
+    },
+    {
+      "method": "Bayes-M14-fill-med",
+      "kernel": "M14-fill",
+      "share": 0.02,
+      "stage1_share": 0.02
+    },
+    {
+      "method": "Bayes-M13c-fill-geo",
+      "kernel": "M13c-fill",
+      "share": 0.0075,
+      "stage1_share": 0.0075
+    }
+  ],
+  "selection_axis": {
+    "select_on_recal": true,
+    "log_score_axis": "log_score_recal",
+    "bayesian_pick_raw": {
+      "method": "Bayes-M14-fill-geo-tvrw1",
+      "stage1_method": "Bayes-M14-fill-geo",
+      "log_score_axis": "log_score",
+      "composite": 9,
+      "margin_over_runner_up": 14,
+      "cascade_kernel": "M14-fill",
+      "form": "rw1"
+    },
+    "bayesian_pick_recal": {
+      "method": "Bayes-M14-fill-geo-tvrw1",
+      "stage1_method": "Bayes-M14-fill-geo",
+      "log_score_axis": "log_score_recal",
+      "composite": 9,
+      "margin_over_runner_up": 12,
+      "cascade_kernel": "M14-fill",
+      "form": "rw1"
+    },
+    "pick_stable_across_axes": true,
+    "cascade_kernel_stable": true
+  },
+  "data_snapshot": {
+    "selected_on": {
+      "folder": "LINELIST_14122026",
+      "processed_at": "2026-12-14T12:00:00"
+    },
+    "predicted_on": {
+      "folder": "LINELIST_14122026",
+      "processed_at": "2026-12-14T12:00:00"
+    },
+    "snapshot_lag": false
+  },
+  "featured": {
+    "bayesian": {
+      "method": "Bayes-M14-fill-geo-tvrw1",
+      "stage1_method": "Bayes-M14-fill-geo",
+      "stage2_pool": [
+        "Bayes-M14-fill-geo",
+        "Bayes-M14-fill-geo-tvrw1"
+      ],
+      "secondary_forms": [
+        "Bayes-M14-fill-geo-tvfrailty",
+        "Bayes-M14-fill-geo-tvrw1frailty"
+      ],
+      "form": "rw1",
+      "spec": {
+        "label": "Bayes-M14-fill-geo-tvrw1",
+        "mob": "M14-fill",
+        "gt": "medium",
+        "cov": [
+          "ccvi",
+          "d_min"
+        ],
+        "link": "cloglog",
+        "engine": "stan",
+        "form": "rw1",
+        "use_rw": true,
+        "use_frailty": false,
+        "stage1": "Bayes-M14-fill-geo"
+      },
+      "auc_pr_skill_sum": 59.16,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 34.37,
+          "auc_pr_pooled_all_rounds": 0.189,
+          "auc_pr_skill_pooled_all_rounds": 50.61,
+          "mean_rank_of_truth": 41.32,
+          "log_score_used": 0.0149,
+          "log_score_raw": 0.0148,
+          "rank_aucpr_skill": 2,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 1
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 24.79,
+          "auc_pr_pooled_all_rounds": 0.2556,
+          "auc_pr_skill_pooled_all_rounds": 35.74,
+          "mean_rank_of_truth": 38.73,
+          "log_score_used": 0.0247,
+          "log_score_raw": 0.0243,
+          "rank_aucpr_skill": 1,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 1
+        }
+      ],
+      "pipeline_pick": "Bayes-M14-fill-geo-tvrw1",
+      "cross_check_ok": true
+    },
+    "renewal": {
+      "method": null,
+      "auc_pr_skill_sum": null,
+      "per_horizon": [],
+      "pipeline_pick": null,
+      "cross_check_ok": null,
+      "pipeline_fallback": false
+    },
+    "headline": {
+      "method": "Bayes-M14-fill-geo-tvrw1",
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 34.37,
+          "auc_pr_pooled_all_rounds": 0.189,
+          "auc_pr_skill_pooled_all_rounds": 50.61,
+          "mean_rank_of_truth": 41.32,
+          "log_score_used": 0.0149,
+          "log_score_raw": 0.0148,
+          "rank_aucpr_skill": 2,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 1
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 24.79,
+          "auc_pr_pooled_all_rounds": 0.2556,
+          "auc_pr_skill_pooled_all_rounds": 35.74,
+          "mean_rank_of_truth": 38.73,
+          "log_score_used": 0.0247,
+          "log_score_raw": 0.0243,
+          "rank_aucpr_skill": 1,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 1
+        }
+      ],
+      "pipeline_pick": "Bayes-M14-fill-geo-tvrw1",
+      "cross_check_ok": true
+    }
+  },
+  "bayesian_leaderboard": [
+    {
+      "rank": 1,
+      "method": "Bayes-M14-fill-geo",
+      "auc_pr_skill_sum": 61.36,
+      "rank_of_truth_max": 43.68,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 37.2,
+          "auc_pr_pooled_all_rounds": 0.1792,
+          "auc_pr_skill_pooled_all_rounds": 47.97,
+          "mean_rank_of_truth": 43.68,
+          "log_score_used": 0.0156,
+          "log_score_raw": 0.0162,
+          "rank_aucpr_skill": 1,
+          "rank_rank_of_truth": 3,
+          "rank_log_score": 1
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 24.16,
+          "auc_pr_pooled_all_rounds": 0.2522,
+          "auc_pr_skill_pooled_all_rounds": 35.27,
+          "mean_rank_of_truth": 40.16,
+          "log_score_used": 0.0263,
+          "log_score_raw": 0.0275,
+          "rank_aucpr_skill": 1,
+          "rank_rank_of_truth": 2,
+          "rank_log_score": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "method": "Bayes-M10-fill-geo",
+      "auc_pr_skill_sum": 55.35,
+      "rank_of_truth_max": 44.97,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 33.26,
+          "auc_pr_pooled_all_rounds": 0.1677,
+          "auc_pr_skill_pooled_all_rounds": 44.89,
+          "mean_rank_of_truth": 44.97,
+          "log_score_used": 0.0158,
+          "log_score_raw": 0.0165,
+          "rank_aucpr_skill": 3,
+          "rank_rank_of_truth": 5,
+          "rank_log_score": 2
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 22.09,
+          "auc_pr_pooled_all_rounds": 0.2403,
+          "auc_pr_skill_pooled_all_rounds": 33.6,
+          "mean_rank_of_truth": 42.52,
+          "log_score_used": 0.0266,
+          "log_score_raw": 0.0281,
+          "rank_aucpr_skill": 4,
+          "rank_rank_of_truth": 5,
+          "rank_log_score": 2
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "method": "Bayes-M16-fill-geo",
+      "auc_pr_skill_sum": 51.55,
+      "rank_of_truth_max": 43.74,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 30.3,
+          "auc_pr_pooled_all_rounds": 0.1581,
+          "auc_pr_skill_pooled_all_rounds": 42.32,
+          "mean_rank_of_truth": 43.74,
+          "log_score_used": 0.0162,
+          "log_score_raw": 0.0166,
+          "rank_aucpr_skill": 6,
+          "rank_rank_of_truth": 4,
+          "rank_log_score": 5
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 21.25,
+          "auc_pr_pooled_all_rounds": 0.234,
+          "auc_pr_skill_pooled_all_rounds": 32.72,
+          "mean_rank_of_truth": 40.59,
+          "log_score_used": 0.0276,
+          "log_score_raw": 0.0285,
+          "rank_aucpr_skill": 6,
+          "rank_rank_of_truth": 3,
+          "rank_log_score": 5
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "method": "Bayes-M13c-fill-geo",
+      "auc_pr_skill_sum": 47.65,
+      "rank_of_truth_max": 38.17,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 28.06,
+          "auc_pr_pooled_all_rounds": 0.1511,
+          "auc_pr_skill_pooled_all_rounds": 40.45,
+          "mean_rank_of_truth": 38.17,
+          "log_score_used": 0.0167,
+          "log_score_raw": 0.0179,
+          "rank_aucpr_skill": 7,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 7
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 19.59,
+          "auc_pr_pooled_all_rounds": 0.2209,
+          "auc_pr_skill_pooled_all_rounds": 30.88,
+          "mean_rank_of_truth": 36.96,
+          "log_score_used": 0.0286,
+          "log_score_raw": 0.0312,
+          "rank_aucpr_skill": 7,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 7
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "method": "Bayes-M14-fill-med",
+      "auc_pr_skill_sum": 57.44,
+      "rank_of_truth_max": 54.06,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 33.94,
+          "auc_pr_pooled_all_rounds": 0.1563,
+          "auc_pr_skill_pooled_all_rounds": 41.84,
+          "mean_rank_of_truth": 54.06,
+          "log_score_used": 0.016,
+          "log_score_raw": 0.0165,
+          "rank_aucpr_skill": 2,
+          "rank_rank_of_truth": 13,
+          "rank_log_score": 3
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 23.5,
+          "auc_pr_pooled_all_rounds": 0.2243,
+          "auc_pr_skill_pooled_all_rounds": 31.36,
+          "mean_rank_of_truth": 51.71,
+          "log_score_used": 0.0271,
+          "log_score_raw": 0.0281,
+          "rank_aucpr_skill": 2,
+          "rank_rank_of_truth": 13,
+          "rank_log_score": 3
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "method": "Bayes-M16-fill-med",
+      "auc_pr_skill_sum": 55.45,
+      "rank_of_truth_max": 51.8,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 32.16,
+          "auc_pr_pooled_all_rounds": 0.1443,
+          "auc_pr_skill_pooled_all_rounds": 38.63,
+          "mean_rank_of_truth": 51.8,
+          "log_score_used": 0.0164,
+          "log_score_raw": 0.0168,
+          "rank_aucpr_skill": 4,
+          "rank_rank_of_truth": 10,
+          "rank_log_score": 6
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 23.29,
+          "auc_pr_pooled_all_rounds": 0.2141,
+          "auc_pr_skill_pooled_all_rounds": 29.93,
+          "mean_rank_of_truth": 50.07,
+          "log_score_used": 0.0282,
+          "log_score_raw": 0.029,
+          "rank_aucpr_skill": 3,
+          "rank_rank_of_truth": 10,
+          "rank_log_score": 6
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "method": "Bayes-M17-fill-geo",
+      "auc_pr_skill_sum": 43.88,
+      "rank_of_truth_max": 42.15,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 25.96,
+          "auc_pr_pooled_all_rounds": 0.1538,
+          "auc_pr_skill_pooled_all_rounds": 41.17,
+          "mean_rank_of_truth": 42.15,
+          "log_score_used": 0.017,
+          "log_score_raw": 0.0183,
+          "rank_aucpr_skill": 9,
+          "rank_rank_of_truth": 2,
+          "rank_log_score": 8
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 17.92,
+          "auc_pr_pooled_all_rounds": 0.2202,
+          "auc_pr_skill_pooled_all_rounds": 30.78,
+          "mean_rank_of_truth": 40.69,
+          "log_score_used": 0.0291,
+          "log_score_raw": 0.0319,
+          "rank_aucpr_skill": 11,
+          "rank_rank_of_truth": 4,
+          "rank_log_score": 8
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "method": "Bayes-M10-fill-med",
+      "auc_pr_skill_sum": 52.25,
+      "rank_of_truth_max": 58.17,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 30.67,
+          "auc_pr_pooled_all_rounds": 0.1431,
+          "auc_pr_skill_pooled_all_rounds": 38.32,
+          "mean_rank_of_truth": 58.17,
+          "log_score_used": 0.0161,
+          "log_score_raw": 0.0167,
+          "rank_aucpr_skill": 5,
+          "rank_rank_of_truth": 15,
+          "rank_log_score": 4
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 21.57,
+          "auc_pr_pooled_all_rounds": 0.2019,
+          "auc_pr_skill_pooled_all_rounds": 28.23,
+          "mean_rank_of_truth": 56.01,
+          "log_score_used": 0.0272,
+          "log_score_raw": 0.0285,
+          "rank_aucpr_skill": 5,
+          "rank_rank_of_truth": 14,
+          "rank_log_score": 4
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "method": "Bayes-M13c-fill-med",
+      "auc_pr_skill_sum": 42.8,
+      "rank_of_truth_max": 48.25,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 24.55,
+          "auc_pr_pooled_all_rounds": 0.1316,
+          "auc_pr_skill_pooled_all_rounds": 35.24,
+          "mean_rank_of_truth": 48.25,
+          "log_score_used": 0.0171,
+          "log_score_raw": 0.0182,
+          "rank_aucpr_skill": 11,
+          "rank_rank_of_truth": 8,
+          "rank_log_score": 9
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 18.26,
+          "auc_pr_pooled_all_rounds": 0.1909,
+          "auc_pr_skill_pooled_all_rounds": 26.69,
+          "mean_rank_of_truth": 47.38,
+          "log_score_used": 0.0294,
+          "log_score_raw": 0.0317,
+          "rank_aucpr_skill": 10,
+          "rank_rank_of_truth": 8,
+          "rank_log_score": 9
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "method": "Bayes-M4c-geo",
+      "auc_pr_skill_sum": 35.59,
+      "rank_of_truth_max": 45.63,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 20.78,
+          "auc_pr_pooled_all_rounds": 0.1101,
+          "auc_pr_skill_pooled_all_rounds": 29.48,
+          "mean_rank_of_truth": 45.63,
+          "log_score_used": 0.0176,
+          "log_score_raw": 0.0184,
+          "rank_aucpr_skill": 12,
+          "rank_rank_of_truth": 6,
+          "rank_log_score": 11
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 14.81,
+          "auc_pr_pooled_all_rounds": 0.1621,
+          "auc_pr_skill_pooled_all_rounds": 22.67,
+          "mean_rank_of_truth": 43.43,
+          "log_score_used": 0.0299,
+          "log_score_raw": 0.0316,
+          "rank_aucpr_skill": 12,
+          "rank_rank_of_truth": 6,
+          "rank_log_score": 11
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "method": "Bayes-M17-fill-med",
+      "auc_pr_skill_sum": 44.38,
+      "rank_of_truth_max": 57.47,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 25.78,
+          "auc_pr_pooled_all_rounds": 0.143,
+          "auc_pr_skill_pooled_all_rounds": 38.29,
+          "mean_rank_of_truth": 57.47,
+          "log_score_used": 0.0172,
+          "log_score_raw": 0.0186,
+          "rank_aucpr_skill": 10,
+          "rank_rank_of_truth": 14,
+          "rank_log_score": 10
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 18.6,
+          "auc_pr_pooled_all_rounds": 0.2018,
+          "auc_pr_skill_pooled_all_rounds": 28.21,
+          "mean_rank_of_truth": 56.43,
+          "log_score_used": 0.0296,
+          "log_score_raw": 0.0324,
+          "rank_aucpr_skill": 9,
+          "rank_rank_of_truth": 15,
+          "rank_log_score": 10
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "method": "Bayes-M4c-med",
+      "auc_pr_skill_sum": 32.08,
+      "rank_of_truth_max": 51.49,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 18.45,
+          "auc_pr_pooled_all_rounds": 0.1033,
+          "auc_pr_skill_pooled_all_rounds": 27.65,
+          "mean_rank_of_truth": 51.49,
+          "log_score_used": 0.0178,
+          "log_score_raw": 0.0186,
+          "rank_aucpr_skill": 14,
+          "rank_rank_of_truth": 9,
+          "rank_log_score": 13
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 13.63,
+          "auc_pr_pooled_all_rounds": 0.1345,
+          "auc_pr_skill_pooled_all_rounds": 18.81,
+          "mean_rank_of_truth": 49.56,
+          "log_score_used": 0.0304,
+          "log_score_raw": 0.032,
+          "rank_aucpr_skill": 13,
+          "rank_rank_of_truth": 9,
+          "rank_log_score": 12
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "method": "Bayes-M13-fill-geo",
+      "auc_pr_skill_sum": 29.97,
+      "rank_of_truth_max": 46.98,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 17.28,
+          "auc_pr_pooled_all_rounds": 0.1313,
+          "auc_pr_skill_pooled_all_rounds": 35.17,
+          "mean_rank_of_truth": 46.98,
+          "log_score_used": 0.0177,
+          "log_score_raw": 0.0195,
+          "rank_aucpr_skill": 15,
+          "rank_rank_of_truth": 7,
+          "rank_log_score": 12
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 12.69,
+          "auc_pr_pooled_all_rounds": 0.1998,
+          "auc_pr_skill_pooled_all_rounds": 27.93,
+          "mean_rank_of_truth": 45.84,
+          "log_score_used": 0.0305,
+          "log_score_raw": 0.0341,
+          "rank_aucpr_skill": 16,
+          "rank_rank_of_truth": 7,
+          "rank_log_score": 13
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "method": "Bayes-M13-fill-med",
+      "auc_pr_skill_sum": 45.77,
+      "rank_of_truth_max": 67.54,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 27.1,
+          "auc_pr_pooled_all_rounds": 0.134,
+          "auc_pr_skill_pooled_all_rounds": 35.87,
+          "mean_rank_of_truth": 67.54,
+          "log_score_used": 0.0182,
+          "log_score_raw": 0.02,
+          "rank_aucpr_skill": 8,
+          "rank_rank_of_truth": 16,
+          "rank_log_score": 14
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 18.67,
+          "auc_pr_pooled_all_rounds": 0.1812,
+          "auc_pr_skill_pooled_all_rounds": 25.34,
+          "mean_rank_of_truth": 66.89,
+          "log_score_used": 0.0314,
+          "log_score_raw": 0.0351,
+          "rank_aucpr_skill": 8,
+          "rank_rank_of_truth": 16,
+          "rank_log_score": 16
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "method": "Bayes-M4-geo",
+      "auc_pr_skill_sum": 23.37,
+      "rank_of_truth_max": 52.47,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 13.28,
+          "auc_pr_pooled_all_rounds": 0.0894,
+          "auc_pr_skill_pooled_all_rounds": 23.94,
+          "mean_rank_of_truth": 52.47,
+          "log_score_used": 0.0182,
+          "log_score_raw": 0.0194,
+          "rank_aucpr_skill": 18,
+          "rank_rank_of_truth": 11,
+          "rank_log_score": 15
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 10.09,
+          "auc_pr_pooled_all_rounds": 0.1308,
+          "auc_pr_skill_pooled_all_rounds": 18.29,
+          "mean_rank_of_truth": 50.11,
+          "log_score_used": 0.031,
+          "log_score_raw": 0.0335,
+          "rank_aucpr_skill": 17,
+          "rank_rank_of_truth": 11,
+          "rank_log_score": 14
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "method": "Bayes-M8-fill-geo",
+      "auc_pr_skill_sum": 23.12,
+      "rank_of_truth_max": 52.49,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 13.44,
+          "auc_pr_pooled_all_rounds": 0.1167,
+          "auc_pr_skill_pooled_all_rounds": 31.23,
+          "mean_rank_of_truth": 52.49,
+          "log_score_used": 0.0183,
+          "log_score_raw": 0.0199,
+          "rank_aucpr_skill": 17,
+          "rank_rank_of_truth": 12,
+          "rank_log_score": 16
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 9.68,
+          "auc_pr_pooled_all_rounds": 0.1626,
+          "auc_pr_skill_pooled_all_rounds": 22.73,
+          "mean_rank_of_truth": 50.35,
+          "log_score_used": 0.0313,
+          "log_score_raw": 0.0347,
+          "rank_aucpr_skill": 18,
+          "rank_rank_of_truth": 12,
+          "rank_log_score": 15
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "method": "Bayes-M4-med",
+      "auc_pr_skill_sum": 31.35,
+      "rank_of_truth_max": 73.54,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 18.54,
+          "auc_pr_pooled_all_rounds": 0.0729,
+          "auc_pr_skill_pooled_all_rounds": 19.52,
+          "mean_rank_of_truth": 73.54,
+          "log_score_used": 0.0187,
+          "log_score_raw": 0.0198,
+          "rank_aucpr_skill": 13,
+          "rank_rank_of_truth": 18,
+          "rank_log_score": 17
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 12.81,
+          "auc_pr_pooled_all_rounds": 0.091,
+          "auc_pr_skill_pooled_all_rounds": 12.72,
+          "mean_rank_of_truth": 71.92,
+          "log_score_used": 0.0319,
+          "log_score_raw": 0.0342,
+          "rank_aucpr_skill": 15,
+          "rank_rank_of_truth": 18,
+          "rank_log_score": 17
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "method": "Bayes-M8-fill-med",
+      "auc_pr_skill_sum": 29.75,
+      "rank_of_truth_max": 72.96,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 16.7,
+          "auc_pr_pooled_all_rounds": 0.0858,
+          "auc_pr_skill_pooled_all_rounds": 22.97,
+          "mean_rank_of_truth": 72.96,
+          "log_score_used": 0.0189,
+          "log_score_raw": 0.0203,
+          "rank_aucpr_skill": 16,
+          "rank_rank_of_truth": 17,
+          "rank_log_score": 18
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 13.06,
+          "auc_pr_pooled_all_rounds": 0.1167,
+          "auc_pr_skill_pooled_all_rounds": 16.32,
+          "mean_rank_of_truth": 71.44,
+          "log_score_used": 0.0324,
+          "log_score_raw": 0.0354,
+          "rank_aucpr_skill": 14,
+          "rank_rank_of_truth": 17,
+          "rank_log_score": 18
+        }
+      ]
+    }
+  ],
+  "stage2_leaderboard": [
+    {
+      "rank": 1,
+      "method": "Bayes-M14-fill-geo-tvrw1",
+      "auc_pr_skill_sum": 59.16,
+      "rank_of_truth_max": 41.32,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 34.37,
+          "auc_pr_pooled_all_rounds": 0.189,
+          "auc_pr_skill_pooled_all_rounds": 50.61,
+          "mean_rank_of_truth": 41.32,
+          "log_score_used": 0.0149,
+          "log_score_raw": 0.0148,
+          "rank_aucpr_skill": 2,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 1
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 24.79,
+          "auc_pr_pooled_all_rounds": 0.2556,
+          "auc_pr_skill_pooled_all_rounds": 35.74,
+          "mean_rank_of_truth": 38.73,
+          "log_score_used": 0.0247,
+          "log_score_raw": 0.0243,
+          "rank_aucpr_skill": 1,
+          "rank_rank_of_truth": 1,
+          "rank_log_score": 1
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "method": "Bayes-M14-fill-geo",
+      "auc_pr_skill_sum": 61.36,
+      "rank_of_truth_max": 43.68,
+      "eligible": true,
+      "n_horizons": 2,
+      "per_horizon": [
+        {
+          "horizon": 1,
+          "auc_pr_skill": 37.2,
+          "auc_pr_pooled_all_rounds": 0.1792,
+          "auc_pr_skill_pooled_all_rounds": 47.97,
+          "mean_rank_of_truth": 43.68,
+          "log_score_used": 0.0156,
+          "log_score_raw": 0.0162,
+          "rank_aucpr_skill": 1,
+          "rank_rank_of_truth": 2,
+          "rank_log_score": 2
+        },
+        {
+          "horizon": 2,
+          "auc_pr_skill": 24.16,
+          "auc_pr_pooled_all_rounds": 0.2522,
+          "auc_pr_skill_pooled_all_rounds": 35.27,
+          "mean_rank_of_truth": 40.16,
+          "log_score_used": 0.0263,
+          "log_score_raw": 0.0275,
+          "rank_aucpr_skill": 2,
+          "rank_rank_of_truth": 2,
+          "rank_log_score": 2
+        }
+      ]
+    }
+  ],
+  "renewal_leaderboard": []
+}

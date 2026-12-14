@@ -1,7 +1,7 @@
 {
-  "latest_analysis_date": "2026-12-13",
-  "path": "outputs/2026-12-13",
-  "risk_scores": "outputs/2026-12-13/bayes_risk_scores_all_zones.csv",
-  "run_info": "outputs/2026-12-13/run_info.json",
-  "updated_at": "2026-12-13T17:00:24Z"
+  "latest_analysis_date": "2026-12-14",
+  "path": "outputs/2026-12-14",
+  "risk_scores": "outputs/2026-12-14/bayes_risk_scores_all_zones.csv",
+  "run_info": "outputs/2026-12-14/run_info.json",
+  "updated_at": "2026-12-14T16:47:27Z"
 }
